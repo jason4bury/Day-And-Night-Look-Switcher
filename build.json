@@ -1,0 +1,21 @@
+{
+  "AppName": "Day and Night Look Switcher",
+  "EntryScript": "src\\Day-And-Night-Look-Switcher.ps1",
+  "Icon": "assets\\Day-And-Night-Look-Switcher.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for switching the Windows light and dark look, wallpaper and theme at set times",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Day-And-Night-Look-Switcher.ps1": "src\\Day-And-Night-Look-Switcher.ps1",
+      "New-DayAndNightLookSwitcherShortcut.ps1": "src\\New-DayAndNightLookSwitcherShortcut.ps1",
+      "Day and Night Look Switcher.cmd": "release\\Day and Night Look Switcher.cmd",
+      "assets\\Day-And-Night-Look-Switcher.ico": "assets\\Day-And-Night-Look-Switcher.ico",
+      "assets\\Day-And-Night-Look-Switcher.png": "assets\\Day-And-Night-Look-Switcher.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-DayAndNightLookSwitcherShortcut.ps1"
+  }
+}
