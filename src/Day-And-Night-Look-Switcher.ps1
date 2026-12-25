@@ -39,7 +39,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Day and Night Look Switcher v<version>".
 $script:AppName     = 'Day and Night Look Switcher'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for switching the Windows light and dark look, wallpaper and theme at set times'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Day-And-Night-Look-Switcher'
@@ -923,7 +923,7 @@ Day and Night Look Switcher changes how Windows looks at the times you choose: l
 THE DAY LOOK AND THE NIGHT LOOK
 Each look has four parts. Apps: whether apps such as File Explorer and Settings are light or dark. Windows: whether the taskbar and Start are light or dark. Leave as it is keeps whatever you have for that part.
 Wallpaper: Choose picture... picks the desktop picture for that look; No change leaves the wallpaper alone.
-Theme file: a Windows theme (.theme) to apply as well, such as one you saved in Settings > Personalisation > Themes. Windows opens Settings for a moment to apply a theme, and the app closes it again; that only happens when the look changes, not every time it checks. Most people don't need one.
+Theme file: a Windows theme (.theme) to apply as well, such as one you saved in Settings > Personalisation > Themes. Choose theme... picks the .theme file for that look. Windows opens Settings for a moment to apply a theme, and the app closes it again; that only happens when the look changes, not every time it checks. Most people don't need one.
 Put it on now puts that look on straight away, to try it.
 
 WHEN
