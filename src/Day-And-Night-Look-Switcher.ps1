@@ -39,7 +39,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Day and Night Look Switcher v<version>".
 $script:AppName     = 'Day and Night Look Switcher'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for switching the Windows light and dark look, wallpaper and theme at set times'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Day-And-Night-Look-Switcher'
@@ -297,7 +297,7 @@ function Get-WindowsLook {
 }
 
 function Get-CurrentWallpaper {
-    try { return [string](Get-ItemProperty 'HKCU:\Control Panel\Desktop' -Name WallPaper -ErrorAction Stop).WallPaper } catch { return '' }
+    try { return [string](Get-ItemProperty 'HKCU:\Control Panel\Desktop' -Name WallPaper -ErrorAction Stop).WallPaper } catch { return '' }   # no wallpaper set
 }
 
 function Send-LookChanged {
@@ -392,7 +392,7 @@ function Update-SwitchTask {
 
 function Remove-SwitchTask {
     try { if (Get-SwitchTask) { Unregister-ScheduledTask -TaskName $script:TaskName -Confirm:$false }; return '' }
-    catch { return "The switching task couldn't be removed: $($_.Exception.Message)" }
+    catch { Write-AppLog "Task couldn't be removed: $($_.Exception.Message)"; return "The switching task couldn't be removed: $($_.Exception.Message)" }
 }
 
 function Invoke-Switch {
@@ -446,7 +446,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }   # no Windows look setting to read: use the light look
         }
         default { return $false }
     }
@@ -1207,7 +1207,7 @@ function Get-Thumbnail([string]$Path) {
         $bi.BeginInit(); $bi.CacheOption = 'OnLoad'; $bi.DecodePixelWidth = 360
         $bi.StreamSource = New-Object IO.MemoryStream (, [IO.File]::ReadAllBytes($Path)); $bi.EndInit(); $bi.Freeze()
         return $bi
-    } catch { return $null }
+    } catch { return $null }   # a picture that can't be read: no preview
 }
 
 function Format-When([datetime]$At) {
